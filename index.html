@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dig & Forge Open World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>⛏️ Dig & Forge</h1>
+      <div class="stats-bar">
+        <span>💰 <strong id="money">0</strong></span>
+        <span>❤️ <strong id="player-hp">100</strong>/<span id="player-max-hp">100</span></span>
+        <span>🛡️ <strong id="player-def">0</strong></span>
+        <span>⛏️ Lv.<strong id="shovel-lvl">1</strong></span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="top-row">
+        <div id="areas" class="btn-group"></div>
+        <button id="index-btn" class="secondary">📖 Index</button>
+      </div>
+    </section>
+
+    <!-- OPEN WORLD CANVAS -->
+    <section class="card world-card">
+      <div class="world-hud">
+        <span id="area-label">Mossy Cave</span>
+        <span class="small">WASD / Arrows / Tap to move • Center 🔨 Anvil is safe</span>
+      </div>
+      <canvas id="world" width="760" height="360"></canvas>
+
+      <div class="controls-row">
+        <div class="dpad">
+          <button class="dpad-btn" data-dir="up">⬆️</button>
+          <div class="dpad-mid">
+            <button class="dpad-btn" data-dir="left">⬅️</button>
+            <button class="dpad-btn" data-dir="down">⬇️</button>
+            <button class="dpad-btn" data-dir="right">➡️</button>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button id="dig-btn" class="primary">⛏️ Dig (E)</button>
+          <button id="attack-btn" class="danger">⚔️ Attack (Space)</button>
+          <button id="anvil-btn" class="accent">🔨 Open Anvil</button>
+          <button id="upgrade-shovel-btn">Upgrade Shovel (💰 <span id="shovel-cost">20</span>)</button>
+          <button id="heal-btn">Heal (💰 10)</button>
+        </div>
+      </div>
+
+      <div class="equip-grid">
+        <div class="weapon-info">
+          Weapon: <strong id="equipped-weapon">Stick</strong>
+          <div class="small" id="equipped-stats">DMG: 5 | SPD: 1.40/s | RNG: 75 | Trait: None</div>
+        </div>
+        <div class="weapon-info">
+          Armor: <strong id="equipped-armor">Cloth Tunic</strong>
+          <div class="small" id="equipped-armor-stats">DEF: 0 | +MaxHP: 0</div>
+        </div>
+      </div>
+
+      <div class="bar cooldown-bar"><div id="atk-cd-fill" class="fill cd-fill"></div></div>
+      <div id="world-log" class="log">Move near dirt piles to dig, enemies to fight, or the center 🔨 Anvil to craft safely!</div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="card">
+      <h2>Inventory (Ores & Materials)</h2>
+      <div id="inventory" class="inventory-grid"></div>
+      <button id="reset-btn" class="small-btn">Reset Save</button>
+    </section>
+  </div>
+
+  <!-- ANVIL MODAL (PLAYER IS INVULNERABLE WHILE OPEN) -->
+  <div id="anvil-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>🔨 Anvil Crafting <span class="safe-badge">SAFE</span></h2>
+        <button id="close-anvil-btn" class="small-btn">✕ Close</button>
+      </div>
+      <div class="tab-row">
+        <button id="tab-weapon" class="tab-btn active-tab">⚔️ Craft Weapon</button>
+        <button id="tab-armor" class="tab-btn">🛡️ Craft Armor</button>
+      </div>
+      <div class="anvil-row">
+        <label id="base-label">
+          Weapon Type:
+          <select id="weapon-type"></select>
+        </label>
+        <label id="armor-label" class="hidden">
+          Armor Type:
+          <select id="armor-type"></select>
+        </label>
+        <label>
+          Material Slot 1:
+          <select id="mat-slot-1"></select>
+        </label>
+        <label>
+          Material Slot 2:
+          <select id="mat-slot-2"></select>
+        </label>
+      </div>
+      <div id="craft-preview" class="preview">Select materials to preview stats.</div>
+      <button id="craft-btn" class="primary">Craft & Equip</button>
+    </div>
+  </div>
+
+  <!-- INDEX MODAL (ORES & ENEMIES) -->
+  <div id="index-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📖 Ores & Enemies Index</h2>
+        <button id="close-index-btn" class="small-btn">✕ Close</button>
+      </div>
+      <div class="index-section">
+        <h3>💎 Ores & Materials</h3>
+        <div id="ores-index" class="index-list"></div>
+      </div>
+      <div class="index-section">
+        <h3>👾 Enemies</h3>
+        <div id="enemies-index" class="index-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
